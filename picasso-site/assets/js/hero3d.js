@@ -23,20 +23,20 @@
   }
 
   var scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x0a0d18, 0.055);
+  scene.fog = new THREE.FogExp2(0x070709, 0.055);
 
   var camera = new THREE.PerspectiveCamera(50, 1, 0.1, 100);
   camera.position.set(0, 0, 13);
 
   /* ---------- Lumières ---------- */
-  scene.add(new THREE.AmbientLight(0x2a2f55, 0.9));
-  var blueLight = new THREE.PointLight(0x2e5bff, 2.4, 40);
+  scene.add(new THREE.AmbientLight(0x241e14, 0.9));
+  var blueLight = new THREE.PointLight(0xb8860b, 2.2, 40);
   blueLight.position.set(-6, 4, 8);
   scene.add(blueLight);
-  var goldLight = new THREE.PointLight(0xe8b84b, 1.8, 40);
+  var goldLight = new THREE.PointLight(0xd4af37, 2.0, 40);
   goldLight.position.set(7, -3, 6);
   scene.add(goldLight);
-  var topLight = new THREE.PointLight(0xf2ede4, 0.7, 50);
+  var topLight = new THREE.PointLight(0xf5f0e6, 0.7, 50);
   topLight.position.set(0, 10, 4);
   scene.add(topLight);
 
@@ -45,23 +45,23 @@
   scene.add(group);
 
   var torusMat = new THREE.MeshStandardMaterial({
-    color: 0x1e3fa8,
-    metalness: 0.85,
+    color: 0x1a1610,
+    metalness: 0.88,
     roughness: 0.25,
-    emissive: 0x0d1c4d,
+    emissive: 0x1c1406,
     emissiveIntensity: 0.6,
   });
   var torus = new THREE.Mesh(new THREE.TorusKnotGeometry(2.1, 0.55, isMobile ? 100 : 180, 24), torusMat);
   group.add(torus);
 
   /* ---------- Icosaèdre doré en fil de fer ---------- */
-  var icoMat = new THREE.MeshBasicMaterial({ color: 0xe8b84b, wireframe: true, transparent: true, opacity: 0.5 });
+  var icoMat = new THREE.MeshBasicMaterial({ color: 0xd4af37, wireframe: true, transparent: true, opacity: 0.5 });
   var ico = new THREE.Mesh(new THREE.IcosahedronGeometry(3.4, 1), icoMat);
   group.add(ico);
 
   /* ---------- Toiles flottantes (plans crème) ---------- */
   var canvasMat = new THREE.MeshStandardMaterial({
-    color: 0xf2ede4,
+    color: 0xf5f0e6,
     metalness: 0.1,
     roughness: 0.7,
     side: THREE.DoubleSide,
@@ -85,7 +85,7 @@
 
   /* ---------- Sphères orbitales ---------- */
   var spheres = [];
-  var sphereColors = [0x2e5bff, 0xe8b84b, 0xd8402a, 0xf2ede4];
+  var sphereColors = [0xd4af37, 0xb8860b, 0x9e3b2b, 0xf5f0e6];
   for (var i = 0; i < 14; i++) {
     var mat = new THREE.MeshStandardMaterial({
       color: sphereColors[i % sphereColors.length],

@@ -1,20 +1,20 @@
 /* ============================================================
-   PICASSO — L'art du goût | Feuille de style
-   Palette : encre #0A0D18 · bleu Picasso #1E3FA8 · électrique
-   #2E5BFF · or #E8B84B · crème #F2EDE4 · braise #D8402A
+   PICASSO — L'art du goût | Galerie Sombre & Or
+   Palette : obsidienne #070709 · galerie #0E0E12 · bronze #1C1914
+   or brossé #D4AF37 · or sombre #B8860B · ivoire #F5F0E6
    ============================================================ */
 :root{
-  --ink:#0A0D18;
-  --ink-2:#10142A;
-  --ink-3:#151B36;
-  --blue:#1E3FA8;
-  --electric:#2E5BFF;
-  --gold:#E8B84B;
-  --cream:#F2EDE4;
-  --cream-dim:rgba(242,237,228,.62);
-  --red:#D8402A;
-  --line:rgba(242,237,228,.14);
-  --font-display:'Syne',sans-serif;
+  --ink:#070709;
+  --ink-2:#0E0E12;
+  --ink-3:#16161C;
+  --blue:#1C1914;
+  --electric:#B8860B;
+  --gold:#D4AF37;
+  --cream:#F5F0E6;
+  --cream-dim:rgba(245,240,230,.64);
+  --red:#9E3B2B;
+  --line:rgba(212,175,55,.18);
+  --font-display:'Cormorant Garamond',Georgia,serif;
   --font-body:'Inter',sans-serif;
   --ease:cubic-bezier(.65,.05,.36,1);
 }
@@ -55,9 +55,9 @@ section{scroll-margin-top:90px}
 
 /* ---------- Navigation ---------- */
 .nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:22px 4vw;transition:background .4s,padding .4s,box-shadow .4s}
-.nav.is-scrolled{background:rgba(10,13,24,.82);backdrop-filter:blur(14px);padding:14px 4vw;box-shadow:0 1px 0 var(--line)}
+.nav.is-scrolled{background:rgba(7,7,9,.86);backdrop-filter:blur(14px);padding:14px 4vw;box-shadow:0 1px 0 var(--line)}
 .nav-logo{display:flex;align-items:center;gap:12px}
-.nav-logo-mark{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--electric));display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:22px;color:var(--cream);box-shadow:0 8px 24px rgba(46,91,255,.35)}
+.nav-logo-mark{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,#141418,#070709);border:1px solid rgba(212,175,55,.45);display:grid;place-items:center;font-family:var(--font-display);font-weight:700;font-size:24px;color:var(--gold);box-shadow:0 8px 24px rgba(0,0,0,.55)}
 .nav-logo-text{font-family:var(--font-display);font-weight:700;letter-spacing:.16em;font-size:16px;display:flex;flex-direction:column;line-height:1.1}
 .nav-logo-text small{font-family:var(--font-body);font-weight:300;letter-spacing:.28em;font-size:9px;color:var(--gold);text-transform:uppercase;margin-top:3px}
 .nav-links{display:flex;gap:34px}
@@ -73,7 +73,7 @@ section{scroll-margin-top:90px}
 .nav-burger span:nth-child(2){top:24px}
 .nav-burger.is-open span:nth-child(1){top:19px;transform:rotate(45deg)}
 .nav-burger.is-open span:nth-child(2){top:19px;transform:rotate(-45deg)}
-.mobile-menu{position:fixed;inset:0;background:rgba(10,13,24,.97);backdrop-filter:blur(16px);z-index:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;opacity:0;visibility:hidden;transition:opacity .45s var(--ease),visibility .45s}
+.mobile-menu{position:fixed;inset:0;background:rgba(7,7,9,.97);backdrop-filter:blur(16px);z-index:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;opacity:0;visibility:hidden;transition:opacity .45s var(--ease),visibility .45s}
 .mobile-menu.is-open{opacity:1;visibility:visible}
 .mobile-menu a{font-family:var(--font-display);font-weight:700;font-size:clamp(26px,6vw,40px);color:var(--cream);transition:color .3s}
 .mobile-menu a:hover{color:var(--gold)}
@@ -82,15 +82,15 @@ section{scroll-margin-top:90px}
 /* ---------- Hero ---------- */
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden;text-align:center}
 .hero-bg{position:absolute;inset:0;background:
-  radial-gradient(900px 500px at 15% 20%,rgba(30,63,168,.45),transparent 60%),
-  radial-gradient(700px 500px at 85% 75%,rgba(232,184,75,.14),transparent 60%),
-  radial-gradient(600px 400px at 80% 15%,rgba(46,91,255,.25),transparent 60%),
+  radial-gradient(900px 500px at 15% 20%,rgba(212,175,55,.12),transparent 60%),
+  radial-gradient(700px 500px at 85% 75%,rgba(184,134,11,.14),transparent 60%),
+  radial-gradient(600px 400px at 80% 15%,rgba(212,175,55,.08),transparent 60%),
   var(--ink);z-index:0}
 #hero3d{position:absolute;inset:0;width:100%;height:100%;z-index:1}
 .hero-grain{position:absolute;inset:0;z-index:2;opacity:.5;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
 .hero-content{position:relative;z-index:3;padding:120px 5vw 40px}
 .hero-kicker{letter-spacing:.42em;text-transform:uppercase;font-size:clamp(10px,1.4vw,13px);color:var(--gold);margin-bottom:22px}
-.hero-title{font-family:var(--font-display);font-weight:800;font-size:clamp(44px,10vw,148px);line-height:.95;letter-spacing:.045em;white-space:nowrap;color:var(--cream);text-shadow:0 0 60px rgba(46,91,255,.55),0 0 140px rgba(46,91,255,.3)}
+.hero-title{font-family:var(--font-display);font-weight:700;font-size:clamp(52px,11vw,160px);line-height:.92;letter-spacing:.06em;white-space:nowrap;color:var(--cream);text-shadow:0 0 60px rgba(212,175,55,.28),0 0 140px rgba(212,175,55,.12)}
 .hero-title .char{display:inline-block;opacity:0;transform:translateY(60px) rotate(8deg)}
 .hero-sub{max-width:560px;margin:26px auto 0;color:var(--cream-dim);font-size:clamp(14px,1.6vw,17px)}
 .hero-sub em{font-style:italic;color:var(--gold);font-family:var(--font-display);font-weight:600}
